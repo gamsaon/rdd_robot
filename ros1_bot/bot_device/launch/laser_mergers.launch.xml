@@ -1,0 +1,52 @@
+<launch>
+    <arg name="use_single_scan"/>
+
+    <arg name="angle_increment"/>
+    <arg name="time_increment"/>
+    <arg name="scan_time"/>
+    
+    <arg name="range_max"/>
+    <arg name="range_min"/>
+    <arg name="angle_max"/>
+    <arg name="angle_min"/>	
+
+    <!-- <group if="$(eval use_single_scan == true)"> -->
+    <node pkg="ira_laser_tools" name="laser_scan_merger" type="laserscan_multi_merger" output="screen" respawn="true">
+        <!-- <param name="destination_frame"         value="$(env ROS_HOSTNAME)/base_laser_link"/> -->
+        <param name="destination_frame"         value="base_laser_link"/>
+        
+        <param name="scan_destination_topic"    value="scan"/>
+        <!-- <param name="laserscan_topics"          value ="/$(env ROS_HOSTNAME)/scan_filtered_1" />  -->
+        <param name="laserscan_topics"          value ="scan_filtered_1" /> 
+
+        <param name="angle_increment"           value="$(arg angle_increment)"/>
+        <param name="time_increment"            value="$(arg time_increment)"/>
+        <param name="scan_time"                 value="$(arg scan_time)"/>
+        
+        <param name="range_max"                 value ="$(arg range_max)" />
+        <param name="range_min"                 value ="$(arg range_min)" />
+        <param name="angle_max"                 value ="$(arg angle_max)" />
+        <param name="angle_min"                 value ="$(arg angle_min)" />
+    </node>
+
+    <node pkg="ira_laser_tools" name="laser_reflected_merger" type="laserscan_multi_merger" output="screen" respawn="true">
+        <!-- <param name="destination_frame"         value="$(env ROS_HOSTNAME)/base_laser_link"/> -->
+        <param name="destination_frame"         value="base_laser_link"/>
+        
+        <param name="scan_destination_topic"    value="reflected"/>
+        <!-- <param name="laserscan_topics"          value ="/$(env ROS_HOSTNAME)/scan_reflected_1" />  -->
+        <param name="laserscan_topics"          value ="scan_reflected_1" /> 
+
+        <param name="angle_increment"           value="$(arg angle_increment)"/>
+        <param name="time_increment"            value="$(arg time_increment)"/>
+        <param name="scan_time"                 value="$(arg scan_time)"/>
+        
+        <param name="range_max"                 value ="$(arg range_max)" />
+        <param name="range_min"                 value ="$(arg range_min)" />
+        <param name="angle_max"                 value ="$(arg angle_max)" />
+        <param name="angle_min"                 value ="$(arg angle_min)" />
+    </node>
+    <!-- </group> -->
+
+
+</launch>

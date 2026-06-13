@@ -1,0 +1,77 @@
+[ERROR] [1549284611.427371119, 523.064000000]: Aborting because the robot appears to be oscillating over and over. Even after executing all recovery behaviors
+
+pose: 
+  x: 0.0818738595793717
+  y: -0.03358751106886619
+  theta: -0.013508727640562962
+workstate: 0
+---
+pose: 
+  x: 0.0818738595793717
+  y: -0.03358751106886619
+  theta: -0.01333420637222437
+workstate: 0
+---
+pose: 
+  x: 0.0818738595793717
+  y: -0.03358751106886619
+  theta: -0.013334209553514095
+workstate: 0
+
+
+---
+linear: 
+  x: -0.001999999862164259
+  y: 0.0
+  z: 0.0
+angular: 
+  x: 0.0
+  y: 0.0
+  z: -0.001999999862164259
+---
+linear: 
+  x: 0.0
+  y: 0.0
+  z: 0.0
+angular: 
+  x: 0.0
+  y: 0.0
+  z: 0.0
+---
+linear: 
+  x: -0.001999999862164259
+  y: 0.0
+  z: 0.0
+angular: 
+  x: 0.0
+  y: 0.0
+  z: -0.001999999862164259
+---
+linear: 
+  x: 0.0
+  y: 0.0
+  z: 0.0
+angular: 
+  x: 0.0
+  y: 0.0
+  z: 0.0
+---
+linear: 
+  x: -0.001999999862164259
+  y: 0.0
+  z: 0.0
+angular: 
+  x: 0.0
+  y: 0.0
+  z: -0.001999999862164259
+---
+linear: 
+  x: 0.0
+  y: 0.0
+  z: 0.0
+angular: 
+  x: 0.0
+  y: 0.0
+  z: 0.0
+---
+

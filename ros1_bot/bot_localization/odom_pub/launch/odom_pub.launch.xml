@@ -1,0 +1,4 @@
+<launch>
+    <!-- Wheel odometry --> 
+    <node name="odom_pub" pkg="odom_pub" type="odom_pub" output="screen" respawn="true"/>
+</launch>

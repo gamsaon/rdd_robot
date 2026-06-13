@@ -1,0 +1,10 @@
+<launch>
+	<!-- Aruco docking detection -->
+	<include file="$(find aruco_detect)/launch/aruco_dock.launch">
+	</include>
+
+	<node pkg="bot_task" type="BotTaskManager.py" name="BTM" output="screen" respawn="true">
+		<param name="~default_local_planner" value="$(optenv default_local_planner 0)"/>
+	</node>
+</launch>
+

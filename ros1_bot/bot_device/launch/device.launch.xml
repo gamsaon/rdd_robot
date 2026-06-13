@@ -1,0 +1,30 @@
+
+<launch>
+    <!-- Used sensor type -->
+    <arg name="camera_used"         default="false"/>
+
+    <!-- Motor controll parameters -->
+    <arg name="wheel_distance"      default="$(env wheel_distance)"/>
+    <arg name="wheel_radius"        default="$(env wheel_radius)"/>
+
+    <!-- Motor Control Module -->
+    <include file="$(find bot_device)/launch/motor.launch.xml">
+        <arg name="wheel_distance"  value="$(arg wheel_distance)"/>
+        <arg name="wheel_radius"    value="$(arg wheel_radius)"/>
+    </include>
+
+    <!-- Laser Module -->
+    <include file="$(find bot_device)/launch/laser.launch.xml"/>
+
+    <!-- Camera Module -->
+    <!-- <group if="$(arg camera_used)">
+        <include file="$(find bot_device)/launch/camera.launch.xml">
+            <arg name="camera"      value="cam_front"/>
+        </include>
+
+        <include file="$(find bot_device)/launch/camera.launch.xml">
+            <arg name="camera"      value="cam_rear"/>
+        </include>
+    </group> -->
+
+</launch>

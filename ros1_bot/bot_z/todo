@@ -1,0 +1,30 @@
+## rviz
+Map
+Global costmap
+Local costmap
+
+GoalPose
+DockPose
+
+Global Path
+Local Path
+Dock Path
+
+Polygon
+TF
+
+LaserScan
+
+DepthCloud
+
+Cam front
+Cam Rear
+
+PointCloud
+
+## motor
+- emergency stop -> lidar 감지 기능
+
+## move_base
+- goal 줬을 때 급가속
+- move_base goal cancel

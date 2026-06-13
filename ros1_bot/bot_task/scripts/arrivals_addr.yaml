@@ -1,0 +1,24 @@
+0x01:  # 101
+  addr_x: 1
+  addr_y: 1
+  addr_theta: 0
+
+0x02:  # 102
+  addr_x: 2
+  addr_y: 2
+  addr_theta: 0
+
+0x03:  # 103
+  addr_x: 3
+  addr_y: 3
+  addr_theta: 0
+
+0x04:  # 104
+  addr_x: 4
+  addr_y: 4
+  addr_theta: 0
+
+0x05:  # 105
+  addr_x: 5
+  addr_y: 5
+  addr_theta: 0

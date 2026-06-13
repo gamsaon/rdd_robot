@@ -1,0 +1,55 @@
+// {
+//     "configurations": [
+//         {
+//             "name": "Linux",
+//             "includePath": [
+//                 "${workspaceFolder}/**",
+//                 "/opt/ros/noetic/include",
+//                 "/usr/include/**",
+//                 "/home/sokim/catkin_ws/src/**",
+//                 "/home/sokim/catkin_ws/devel_isolated/md/include/**",
+//                 "/home/sokim/catkin_ws/devel_isolated/md/**",
+//                 "/home/sokim/catkin_ws/devel_isolated/bot_msgs/include/**",
+//                 "/home/sokim/catkin_ws/devel_isolated/odom_pub/**",
+//                 "/home/sokim/catkin_ws/devel_isolated/**"
+//             ],
+//             "defines": [],
+//             "compilerPath": "/usr/bin/gcc",
+//             "cStandard": "c11",
+//             "cppStandard": "c++11",
+//             "intelliSenseMode": "linux-gcc-x64"
+//         }
+//     ],
+//     "version": 4
+// }
+
+{
+    "configurations": [
+        {
+            "name": "Linux",
+            "includePath": [
+                "${workspaceFolder}/**",
+                "/opt/ros/noetic/include",
+                "/home/sokim/catkin_ws/src",
+                "/usr/include",
+                "/usr/include/c++/9"
+            ],
+            "defines": [],
+            "compilerPath": "/usr/bin/gcc",
+            "cStandard": "c11",
+            "cppStandard": "c++14",
+            "intelliSenseMode": "linux-gcc-x64",
+            "browse": {
+                "path": [
+                    "/opt/ros/noetic/include",
+                    "/home/sokim/catkin_ws/src",
+                    "/usr/include",
+                    "/usr/include/c++/9"
+                ],
+                "limitSymbolsToIncludedHeaders": true,
+                "databaseFilename": ""
+            }
+        }
+    ],
+    "version": 4
+}

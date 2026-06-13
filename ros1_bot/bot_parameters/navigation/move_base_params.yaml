@@ -1,0 +1,45 @@
+shutdown_costmaps: false
+# recovery_behavior_enabled: false
+recovery_behavior_enabled: true
+clearing_rotation_allowed: false
+
+controller_frequency: 10.0
+controller_patience: 15.0
+
+planner_frequency: 10.0
+planner_patience: 10.0
+
+conservative_reset_dist: 3.0
+oscillation_distance: 0.05
+oscillation_timeout: 10.0
+
+
+# Set Local Planner
+base_local_planner: "dwa_local_planner/DWAPlannerROS"
+# base_local_planner: "base_local_planner/TrajectoryPlannerROS"
+
+# Set Global Planner
+base_global_planner: "navfn/NavfnROS"
+
+
+# Recovery behaviors configuration
+recovery_behaviors:
+  - name: conservative_reset
+    type: "clear_costmap_recovery/ClearCostmapRecovery"
+  - name: aggressive_reset
+    type: "clear_costmap_recovery/ClearCostmapRecovery"
+  # - name: rotate_recovery
+  #   type: "rotate_recovery/RotateRecovery"
+
+# Recovery behavior parameters
+conservative_reset:
+  reset_distance: 3.0
+
+aggressive_reset:
+  reset_distance: 10.0
+
+rotate_recovery:
+  max_rotational_vel: 0.05
+  min_in_place_rotational_vel: 0.05
+  acc_lim_th: 1.0
+  yaw_goal_tolerance: 0.1

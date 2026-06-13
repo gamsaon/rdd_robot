@@ -1,0 +1,35 @@
+<launch>
+    <arg name="wheel_distance"      default="$(env wheel_distance)"/>
+    <arg name="wheel_radius"        default="$(env wheel_radius)"/>
+
+	<!-- Launch Motor Driver(MD200T) -->
+	<node pkg="md" type="md_robot_node" name="md_robot_node" output="screen">
+    	<param name = "use_MDUI"                    value = "0"/>       <!-- 0: not use MDUI, 1: use MDUI -->
+    	<param name = "wheel_radius"                value = "0.065"/>   <!-- unit: meter -->
+    	<param name = "wheel_length"                value = "$(arg wheel_distance)"/>   <!-- unit: meter -->
+    	<param name = "motor_pole"                  value = "20"/> 
+    	<param name = "reduction"                   value = "4.33"/> 	<!-- Reduction Ratio : 1/4.33 -->
+    	<param name = "reverse_direction"           value = "0"/>       <!-- 0: forward, 1: reverse -->
+    	<param name = "maxrpm"                      value = "430"/>     <!-- unit: RPM -->
+    	<param name = "motor_posi"                  value = "1"/>       <!-- motor pisition 0: hall sensor, 1: encoder -->
+    	<param name = "encoder_PPR"                 value = "4096"/>    <!-- if use encoder position, encoder PPR -->
+    	<param name = "position_proportion_gain"    value = "20"/>      <!-- reference PID 203(PID_GAIN) -->
+    	<param name = "speed_proportion_gain"       value = "50"/>      <!-- reference PID 203(PID_GAIN) -->
+    	<param name = "integral_gain"               value = "1800"/>    <!-- reference PID 203(PID_GAIN) -->
+    	<param name = "slow_start"                  value = "300"/>     <!-- unit: RPM -->
+    	<param name = "slow_down"                   value = "250"/>     <!-- unit: RPM -->
+		<!-- <param name = "slow_down"                   value = "200"/>  -->
+	</node>
+
+    <!-- motor controller -->
+	<node pkg="bot_device" type="motor_controller.py" name="motor_controller" output="screen" respawn="true">
+		<param name="wheel_distance"  value="$(arg wheel_distance)"/>
+        <param name="wheel_radius"    value="$(arg wheel_radius)"/>
+    </node>
+
+	<node pkg="bot_device" type="goal_test.py" name="goal_test" output="screen" respawn="true"/>
+	<node pkg="bot_device" type="rs232_goal_test.py" name="rs232_goal_test" output="screen" respawn="true"/>
+
+	<!-- <node pkg="bot_device" type="rddBot.py" name="RDD" output="screen" respawn="true"/> -->
+
+</launch>

@@ -1,0 +1,18 @@
+<launch>
+  <node pkg="bot_device" type="depth_filter.py" name="cam_1_depth_filter" output="screen" respawn="true">
+	  <param name="cam_prefix" value="cam_1"/>	
+  </node>
+
+  <node pkg="bot_device" type="depth_filter.py" name="cam_2_depth_filter" output="screen" respawn="true">
+	  <param name="cam_prefix" value="cam_2"/>	
+  </node>
+ 
+  <include file="$(find bot_device)/launch/nodelet_depth_filter.launch.xml"  >
+	  <arg name="camera"     value="cam_1"/>
+  </include> 
+
+  <include file="$(find bot_device)/launch/nodelet_depth_filter.launch.xml"  >
+	  <arg name="camera"     value="cam_2"/>
+  </include> 
+
+</launch>

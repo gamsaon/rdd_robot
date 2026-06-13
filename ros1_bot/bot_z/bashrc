@@ -1,0 +1,49 @@
+# path: ~/.bashrc
+#################
+#################
+
+alias sb='source ~/.bashrc'
+alias gb='gedit ~/.bashrc'
+alias cs='cd ~/catkin_ws/src'
+alias cm='cd ~/catkin_ws && catkin_make'
+alias cmi='cd ~/catkin_ws && catkin_make_isolated'
+alias teleop='roslaunch bot_teleop teleop_key.launch'
+
+alias re='sudo service bringup_bot restart'
+alias logger='journalctl -fu bringup_bot -o cat'
+alias logger='journalctl -eu bringup_bot -o cat'
+
+alias nav='rostopic pub --once /bot_mode std_msgs/String "data: 'NAV'"'
+alias slam='rostopic pub --once /bot_mode std_msgs/String "data: 'SLAM'"'
+alias reset='rostopic pub --once /bot_mode std_msgs/String "data: 'RESET'"'
+
+alias cancel='rosservice call /BTM/cancel "data: ''"'
+alias resume='rosservice call /BTM/resume "data: 0"'
+alias pause='rosservice call /BTM/pause "data: 0"'
+
+
+source /opt/ros/noetic/setup.bash
+source ~/catkin_ws/devel_isolated/setup.bash
+#source ~/catkin_ws/devel/setup.bash
+#source ~/noncatkin_ws/install_isolated/setup.bash
+
+#export ROS_MASTER_URI=http://master0:11311
+#export ROS_MASTER_URI=http://BOT:11311
+#export ROS_IP=BOT
+#export ROS_HOSTNAME=BOT
+
+export ROS_MASTER_URI=http://localhost:11311
+export ROS_HOSTNAME=localhost
+
+export ROS_DB_PATH='/home/sokim/ROS_DB'
+export ROS_PACKAGE_PATH=/opt/ros/noetic/share:/home/sokim/catkin_ws/src
+
+#source /etc/ros/env.sh
+export TURTLEBOT3_MODEL=waffle_pi
+export LDS_MODEL=LDS-01
+
+## git branch color
+parse_git_branch() {
+   git branch 2> /dev/null | sed -e '/^[^*]/d' -e 's/* \(.*\)/ (\1)/'
+}
+PS1="${debian_chroot:+($debian_chroot)}\[\033[01;32m\]\u@\h\[\033[00m\]:\[\033[01;34m\]\w\[\033[33m\]\$(parse_git_branch)\[\033[00m\] $ "

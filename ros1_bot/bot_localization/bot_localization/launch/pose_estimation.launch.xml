@@ -1,0 +1,15 @@
+<launch>
+  <arg name="scan_topic"          default="scan"/>
+
+  <!-- Map Server -->
+  <arg name="map_file" default="$(env ROS_DB_PATH)/map/map.yaml"/>
+
+  <node name="map_server" pkg="map_server" type="map_server" args="$(arg map_file)"/>
+
+  <!--Amcl-->
+  <!-- <include file="$(find bot_localization)/launch/amcl.launch">
+    <arg name="scan_topic"         value="$(arg scan_topic)"/>
+  </include> -->
+  <include file="$(find amcl)/launch/amcl.launch"/>
+
+</launch>

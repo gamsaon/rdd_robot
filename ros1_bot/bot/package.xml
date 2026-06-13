@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>bot</name>
+  <version>0.0.0</version>d
+  <description>The ROS packages for the bot of capston project (metpackage)</description>
+
+  <maintainer email="cabmintt@gmail.com">Minseo Jeong</maintainer>
+
+  <license>BSD</license>
+
+  <buildtool_depend>catkin</buildtool_depend>
+
+  <exec_depend>bot_bringup</exec_depend>
+  <exec_depend>bot_description</exec_depend>
+  <exec_depend>bot_device</exec_depend>
+  <exec_depend>bot_localization</exec_depend>
+  <exec_depend>bot_msgs</exec_depend>
+  <exec_depend>bot_navigation</exec_depend>
+  <exec_depend>bot_parameters</exec_depend>
+  <exec_depend>bot_slam</exec_depend>
+  <exec_depend>bot_task</exec_depend>
+  <exec_depend>bot_teleop</exec_depend>
+
+</package>
