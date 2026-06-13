@@ -58,7 +58,7 @@ def generate_launch_description():
 
         IncludeLaunchDescription(
             PythonLaunchDescriptionSource([lidar_pkg_dir, LDS_LAUNCH_FILE]),
-            # launch_arguments={'port': '/dev/ttyUSB0','frame_id': 'lidar_link'}.items(), #안되면, ydlidar_ros2_driver/param 파일에서  frame_id를 lidar_link로 변경필요 
+            launch_arguments={'port': '/dev/ttyLiDAR','frame_id': 'lidar_link'}.items(), #안되면, ydlidar_ros2_driver/param 파일에서  frame_id를 lidar_link로 변경필요 
         ),
 
         IncludeLaunchDescription(
@@ -70,8 +70,5 @@ def generate_launch_description():
             executable='odom_pub',
             output='screen'),
 
-        Node(
-            package='dobby_node',
-            executable='odom_to_tf',
-            output='screen'),
+  
     ])

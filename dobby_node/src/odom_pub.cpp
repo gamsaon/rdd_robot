@@ -7,7 +7,9 @@
 #include <iostream>
 #include <chrono>
 #include <cmath>
-
+#include <geometry_msgs/msg/transform_stamped.hpp>
+#include <tf2_ros/transform_broadcaster.h>
+#include <tf2/LinearMath/Quaternion.h>
 #define PI 3.14159265359
 
 using std::placeholders::_1;
@@ -19,14 +21,15 @@ double ypos = 0.0;
 double theta = 0.0;
 
 Eigen::Vector2d WheelSpeed;
-Eigen::Vector3d ChassisSpeed;
+Eigen::Vector3d ChassisDelta;
 Eigen::MatrixXd H(3,2);
 
+double current_time = 0.0;
+double before_time = 0.0;
 double dt = 0.01;
-
 // double delta_pi_l = 0.0;
 // double delta_pi_r = 0.0;
-double q[4] = {0.0};
+//double q[4] = {0.0};
 
 double V_x = 0.0;
 double V_y = 0.0;
@@ -47,55 +50,65 @@ class Odom : public rclcpp::Node
 
       cmd_vel_sub = this->create_subscription<geometry_msgs::msg::Twist>(
       "cmd_vel", 10, std::bind(&Odom::cmd_vel_callback, this, _1));
+      tfb_ = std::make_shared<tf2_ros::TransformBroadcaster>(this);
     }
 
   private:
+  	
     void odometry_cal(const std_msgs::msg::Int64MultiArray::SharedPtr msg) const
     {
+      rclcpp::Rate loop_rate(20);
+      current_time = this->now().seconds();
+      
+      if (current_time != 0.0) 
+      {
+    	
+      dt = current_time - before_time;
+      
       nav_msgs::msg::Odometry odom_msg; 
       
-      double rpm_l = msg->data[0];
-      double rpm_r = msg->data[1];
+      double rpm_r = msg->data[0];
+      double rpm_l = msg->data[1];
 
       double omega_l = (rpm_l * (2 * PI) / 60);
       double omega_r = (rpm_r * (2 * PI) / 60);
 
-      // WheelSpeed <<omega_l, omega_r;
-    
+      double distance_l = (omega_r - omega_l) * r * dt;
+      double distance_c = (omega_r + omega_l) * r * dt / 2;
 
-      // H <<      -r/(2*b)     ,     r/(2*b)     ,
-      //       (r/2)*cos(theta) , (r/2)*cos(theta),
-      //       (r/2)*sin(theta) , (r/2)*sin(theta);
-        
-      // ChassisSpeed = H * WheelSpeed;
+      xpos += distance_c * cos(theta);
+      ypos += distance_c * sin(theta);
+      theta += distance_l / wheel_base_length;
 
-      // double x_dot = ChassisSpeed(1);
-      // double y_dot = ChassisSpeed(2);
-      // double theta_dot = ChassisSpeed(0);
-      double x_dot = (r/2)*(omega_l + omega_r)*cos(theta);
-      double y_dot = (r/2)*(omega_l + omega_r)*sin(theta);
-      double theta_dot = r/(2*b)*(omega_r - omega_l);
 
-      xpos = xpos + x_dot * dt;
-      ypos = ypos + y_dot * dt;
-      theta = theta + theta_dot * dt;
-      // double delta_pi_l = vel_l*dt;
-      // double delta_pi_r = vel_r*dt;
-      // xpos = xpos + (r/2)*(delta_pi_l + delta_pi_r)*cos(theta);
-      // ypos = ypos + (r/2)*(delta_pi_l + delta_pi_r)*sin(theta);
-      // theta = theta + (r/(2*b))*(delta_pi_r - delta_pi_l);
-
+      // WheelSpeed << omega_l, omega_r;
       
-      quaternion_from_euler(0,0,theta,q);
+      // H << -r/(2*b)        ,     r/(2*b),
+      // 	   r*cos(theta)/2  ,  r*cos(theta)/2,
+      // 	   r*sin(theta)/2  ,  r*sin(theta)/2;
 
-      std::cout << "test"  << std::endl << "x_dot = " <<x_dot<< " " << "y_dot = " << y_dot << " " <<  "theta_dot = " <<theta_dot <<  std::endl;
-      odom_msg.pose.pose.position.x = xpos;
+      // ChassisDelta = H*WheelSpeed;
+
+      // xpos = xpos + ChassisDelta(1) * dt;
+      // ypos = ypos + ChassisDelta(2) * dt;
+      // theta = theta + ChassisDelta(0) * dt;
+     
+      // std::cout << "odom" <<std::endl << "xpos = " << xpos << " , " << "ypos = " << ypos << " , " << "theta = " << theta << std::endl ;
+      // std::cout << "omega_l = " << omega_l << std::endl << "omega_r = " << omega_r <<  std::endl; 
+      //quaternion_from_euler(0,0,theta,q);
+      tf2::Quaternion q;
+      q.setRPY(0.0, 0.0, theta);
+      
+      odom_msg.header.stamp = this->now();
+      odom_msg.header.frame_id = "odom";
+      odom_msg.child_frame_id = "base_footprint";
+      odom_msg.pose.pose.position.x = xpos ;
       odom_msg.pose.pose.position.y = ypos;
       odom_msg.pose.pose.position.z = 0;
-      odom_msg.pose.pose.orientation.x = q[1];
-      odom_msg.pose.pose.orientation.y = q[2];
-      odom_msg.pose.pose.orientation.z = q[3];
-      odom_msg.pose.pose.orientation.w = q[0];
+      odom_msg.pose.pose.orientation.x = q.x();
+      odom_msg.pose.pose.orientation.y = q.y();
+      odom_msg.pose.pose.orientation.z = q.z();
+      odom_msg.pose.pose.orientation.w = q.w();
       odom_msg.twist.twist.linear.x = V_x;
       odom_msg.twist.twist.linear.y = V_y;
       odom_msg.twist.twist.linear.z = 0;
@@ -103,8 +116,22 @@ class Odom : public rclcpp::Node
       odom_msg.twist.twist.angular.y = 0;
       odom_msg.twist.twist.angular.z = W;
 
-      publisher->publish(odom_msg);
+      geometry_msgs::msg::TransformStamped odom_tf;
 
+      odom_tf.transform.translation.x = odom_msg.pose.pose.position.x-0.0859728751611104;
+      odom_tf.transform.translation.y = odom_msg.pose.pose.position.y;
+      odom_tf.transform.translation.z = odom_msg.pose.pose.position.z;
+      odom_tf.transform.rotation = odom_msg.pose.pose.orientation;
+
+      odom_tf.header.frame_id = "odom";
+      odom_tf.child_frame_id = "base_footprint";
+      odom_tf.header.stamp = odom_msg.header.stamp;
+
+      publisher->publish(odom_msg);
+      tfb_->sendTransform(odom_tf);
+      }
+      before_time = current_time;
+      loop_rate.sleep();
     }
 
   void cmd_vel_callback(const geometry_msgs::msg::Twist::SharedPtr msg) const
@@ -119,10 +146,10 @@ class Odom : public rclcpp::Node
     rclcpp::Subscription<std_msgs::msg::Int64MultiArray>::SharedPtr rpm_sub;
     rclcpp::Publisher<nav_msgs::msg::Odometry>::SharedPtr publisher;
     rclcpp::Subscription<geometry_msgs::msg::Twist>::SharedPtr cmd_vel_sub;
-
-    double r = 0.04225; //Wheel radius 0.0845
+    std::shared_ptr<tf2_ros::TransformBroadcaster> tfb_;
+    double r = 0.042; //Wheel radius 0.084
     double b = 0.09255; //From robot center to wheel distance  0.1851
-    
+    double wheel_base_length = 0.1851;
 };
 
 
@@ -132,20 +159,4 @@ int main(int argc, char * argv[])
   rclcpp::spin(std::make_shared<Odom>());
   rclcpp::shutdown();
   return 0;
-}
-
-void quaternion_from_euler(double roll, double pitch, double yaw, double q[])
-{
-  double cy = cos(yaw * 0.5);
-  double sy = sin(yaw * 0.5);
-  double cp = cos(pitch * 0.5);
-  double sp = sin(pitch * 0.5);
-  double cr = cos(roll * 0.5);
-  double sr = sin(roll * 0.5);
-
-  q[0] = cy * cp * cr + sy * sp * sr;
-  q[1] = cy * cp * sr - sy * sp * cr;
-  q[2] = sy * cp * sr + cy * sp * cr;
-  q[3] = sy * cp * cr - cy * sp * sr;
-
 }

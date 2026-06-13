@@ -13,7 +13,7 @@ from .doro_packet_handler import PacketHandler
 class DOROMobileNode(Node):
   def __init__(self):
     super().__init__('doro_mobile_robot_setting')
-    self.declare_parameter('port_name', '/dev/ttyUSB0')
+    self.declare_parameter('port_name', '/dev/ttyMOTOR')
     self.declare_parameter('port_baudrate', 115200)
     self.declare_parameter('wheel_seperation', 0.1851)
     self.declare_parameter('wheel_radius', 0.04225)
@@ -21,7 +21,7 @@ class DOROMobileNode(Node):
     _port_baudrate = self.get_parameter('port_baudrate').value
     self.wheel_separation = self.get_parameter('wheel_seperation').value
     self.wheel_radius = self.get_parameter('wheel_radius').value
-    # _port_name = '/dev/ttyUSB0'
+    _port_name = '/dev/ttyMOTOR'
     # _port_baudrate = 115200
     # self.wheel_separation = 0.185
     # self.wheel_radius = 0.082
@@ -42,7 +42,8 @@ class DOROMobileNode(Node):
     self.pub_errorState = self.create_publisher(Int16MultiArray, 'error_state', 10)
 
     self.sendState = self.create_timer(0.01, self.update_robot)
-
+    
+        
     self.wheel_pos = [0.0, 0.0]
     self.wheel_rpm = [0,0]
     self.lift_wheel_err = [False, False]
@@ -58,6 +59,7 @@ class DOROMobileNode(Node):
       self.is_lift = msg.data
     else:
       self.is_lift = msg.data
+    self.ph.write_motor(0, 0, self.is_lift)
 
   def cbCmdVelMsg(self, msg):
     linear_x = msg.linear.x

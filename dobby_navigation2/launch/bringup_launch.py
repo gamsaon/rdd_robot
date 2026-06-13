@@ -86,7 +86,7 @@ def generate_launch_description():
 
     declare_map_yaml_cmd = DeclareLaunchArgument(
         'map',
-        default_value=os.path.join(bringup_dir, 'map', 'dobby_map.yaml'),
+        default_value=os.path.join(bringup_dir, 'map', 'return.yaml'),
         description='Full path to map yaml file to load')
 
     declare_use_sim_time_cmd = DeclareLaunchArgument(
@@ -117,7 +117,7 @@ def generate_launch_description():
 
     declare_open_rviz_cmd = DeclareLaunchArgument(
         'open_rviz',
-        default_value='true',
+        default_value='false',
         description='Launch Rviz?')
 
     # Specify the actions
@@ -168,12 +168,12 @@ def generate_launch_description():
                               'use_respawn': use_respawn,
                               'container_name': 'nav2_container'}.items()),
 
-        IncludeLaunchDescription(
-            PythonLaunchDescriptionSource(os.path.join(launch_dir, 'rviz_launch.py')),
-            launch_arguments={'use_sim_time': use_sim_time,
-                              'open_rviz': open_rviz,
-                              'rviz_config': rviz_config,
-                              'map_subscribe_transient_local': 'true'}.items()),                              
+        # IncludeLaunchDescription(
+        #     PythonLaunchDescriptionSource(os.path.join(launch_dir, 'rviz_launch.py')),
+        #     launch_arguments={'use_sim_time': use_sim_time,
+        #                       'open_rviz': open_rviz,
+        #                       'rviz_config': rviz_config,
+        #                       'map_subscribe_transient_local': 'true'}.items()),                              
     ])
 
     # Create the launch description and populate

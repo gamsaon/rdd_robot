@@ -1,0 +1,4 @@
+float32 new_range
+---
+bool success
+string message

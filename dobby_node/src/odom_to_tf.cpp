@@ -12,8 +12,8 @@ class OdomToTF : public rclcpp::Node {
         OdomToTF() : Node("odom_to_tf") {
             std::string odom_topic;
             frame_id = this->declare_parameter("frame_id", std::string("odom"));
-            child_frame_id = this->declare_parameter("child_frame_id", std::string(""));
-            odom_topic = this->declare_parameter("odom_topic", std::string("/odom"));
+            child_frame_id = this->declare_parameter("child_frame_id", std::string("base_footprint"));
+            odom_topic = this->declare_parameter("odom_topic", std::string("odom"));
             RCLCPP_INFO(this->get_logger(), "odom_topic set to %s", odom_topic.c_str());
             if (frame_id != "") {
                 RCLCPP_INFO(this->get_logger(), "frame_id set to %s", frame_id.c_str());
@@ -27,6 +27,7 @@ class OdomToTF : public rclcpp::Node {
             else {
                 RCLCPP_INFO(this->get_logger(), "child_frame_id was not set. The child_frame_id of the odom message will be used.");
             }
+ 
             sub_ = this->create_subscription<nav_msgs::msg::Odometry>(odom_topic, rclcpp::SensorDataQoS(), std::bind(&OdomToTF::odomCallback, this, _1));
             tfb_ = std::make_shared<tf2_ros::TransformBroadcaster>(this);
         }
@@ -34,8 +35,9 @@ class OdomToTF : public rclcpp::Node {
         std::string frame_id, child_frame_id;
         std::shared_ptr<tf2_ros::TransformBroadcaster> tfb_;
         rclcpp::Subscription<nav_msgs::msg::Odometry>::SharedPtr sub_;
+        
         void odomCallback(const nav_msgs::msg::Odometry::SharedPtr msg) const {
-
+	    
             geometry_msgs::msg::TransformStamped tfs_;
             tfs_.header = msg->header;
             tfs_.header.stamp = this->now();
@@ -48,6 +50,7 @@ class OdomToTF : public rclcpp::Node {
             tfs_.transform.rotation = msg->pose.pose.orientation;
 
             tfb_->sendTransform(tfs_);
+           
         }
 };
 

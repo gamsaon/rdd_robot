@@ -25,7 +25,8 @@ setup(
     tests_require=['pytest'],
     entry_points={
         'console_scripts': [
-            'doro_mobile_robot_node = doro_mobile.doro_mobile_node:main'
+            'doro_mobile_robot_node = doro_mobile.doro_mobile_node:main',
+            'teleop_keyboard = doro_mobile.teleop_keyboard:main',
         ],
     },
 )
