@@ -5,6 +5,7 @@
   <!-- <arg name="imu"                 default="false"/> -->
   <arg name="vo"                  default="false"/>
   <arg name="odom_switch_used"    default="false"/>
+  <arg name="use_ekf"             default="false"/>
 
     <!-- IMU  -->
   <node pkg="mi_ros" type="mi_driver_node" name="mi_driver_node" output="screen">
@@ -14,12 +15,14 @@
 
 	<!-- Wheel Odometry Publisher -->
   <!-- <include file="$(find odom_pub)/launch/odom_pub.launch.xml"/> -->
-  <node name="odom_pub" pkg="odom_pub" type="odom_pub" output="screen" respawn="true">
+  <node name="odom_pub" pkg="odom_pub" type="odom_pub" output="screen" respawn="true" unless="$(arg use_ekf)"/>
+
+  <node name="odom_pub" pkg="odom_pub" type="odom_pub" output="screen" respawn="true" if="$(arg use_ekf)">
     <param name="odom_topic" value="wheel/odom" />
     <param name="publish_tf" value="false" />
   </node>
 
-  <node pkg="robot_localization" type="ekf_localization_node" name="ekf_odom_filter" clear_params="true" output="screen">
+  <node pkg="robot_localization" type="ekf_localization_node" name="ekf_odom_filter" clear_params="true" output="screen" if="$(arg use_ekf)">
     <rosparam command="load" file="$(find bot_localization)/config/ekf_imu_odom.yaml" />
     <remap from="odometry/filtered" to="odom" />
   </node>
