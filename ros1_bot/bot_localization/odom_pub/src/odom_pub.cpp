@@ -8,6 +8,7 @@
 #include <geometry_msgs/Pose2D.h>
 #include <cmath>
 #include <limits>
+#include <string>
 
 #define PI 3.14159265359
 
@@ -22,6 +23,7 @@ private:
     ros::Publisher publisher_;
     ros::Subscriber cmd_vel_sub_;
     std::shared_ptr<tf2_ros::TransformBroadcaster> tfb_;
+    bool publish_tf_;
 
     double r;
     double b;
@@ -46,10 +48,14 @@ private:
 Odometry::Odometry(): private_nh_("~"), r(0.065), b(0.1875), wheel_base_length(0.375),
                       xpos(0.0), ypos(0.0), theta(0.0),
                       current_time(0.0), before_time(0.0), dt(0.01),
-                      V_x(0.0), V_y(0.0), W(0.0)
+                      V_x(0.0), V_y(0.0), W(0.0), publish_tf_(true)
 {
+    std::string odom_topic;
+    private_nh_.param<std::string>("odom_topic", odom_topic, "odom");
+    private_nh_.param<bool>("publish_tf", publish_tf_, true);
+
     rpm_sub_ = nh_.subscribe("rpm", 10, &Odometry::odometry_cal, this);
-    publisher_ = nh_.advertise<nav_msgs::Odometry>("odom", 10);
+    publisher_ = nh_.advertise<nav_msgs::Odometry>(odom_topic, 10);
     cmd_vel_sub_ = nh_.subscribe("cmd_vel", 10, &Odometry::cmd_vel_callback, this);
     tfb_ = std::make_shared<tf2_ros::TransformBroadcaster>();
 }
@@ -132,7 +138,9 @@ void Odometry::odometry_cal(const std_msgs::Int16MultiArray::ConstPtr& msg)
         odom_tf.transform.rotation = odom_msg.pose.pose.orientation;
 
         publisher_.publish(odom_msg);
-        tfb_->sendTransform(odom_tf);
+        if (publish_tf_) {
+            tfb_->sendTransform(odom_tf);
+        }
 
         before_time = current_time;
 	    loop_rate.sleep();

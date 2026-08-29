@@ -21,6 +21,7 @@
 
   <!-- Pose estimation-->
   <exec_depend>robot_pose_ekf</exec_depend>
+  <exec_depend>robot_localization</exec_depend>
 
   <!-- Pose-tracking-->
   <exec_depend>amcl</exec_depend>

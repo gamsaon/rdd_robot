@@ -14,7 +14,15 @@
 
 	<!-- Wheel Odometry Publisher -->
   <!-- <include file="$(find odom_pub)/launch/odom_pub.launch.xml"/> -->
-  <node name="odom_pub" pkg="odom_pub" type="odom_pub" output="screen" respawn="true"/>
+  <node name="odom_pub" pkg="odom_pub" type="odom_pub" output="screen" respawn="true">
+    <param name="odom_topic" value="wheel/odom" />
+    <param name="publish_tf" value="false" />
+  </node>
+
+  <node pkg="robot_localization" type="ekf_localization_node" name="ekf_odom_filter" clear_params="true" output="screen">
+    <rosparam command="load" file="$(find bot_localization)/config/ekf_imu_odom.yaml" />
+    <remap from="odometry/filtered" to="odom" />
+  </node>
 	<!-- <node pkg="localization_data" type="ekf_odom_pub" name="ekf_odom_pub" output="screen" respawn="true"/> -->
 
 	<!-- <remap from="odom" to="odom_data_quat" /> -->
@@ -37,4 +45,3 @@
   </node> -->
 
 </launch>
-
