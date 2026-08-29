@@ -1,0 +1,3 @@
+<launch>
+  <node pkg="bot_mock" type="mock_navigation_inputs.py" name="mock_navigation_inputs" output="screen"/>
+</launch>

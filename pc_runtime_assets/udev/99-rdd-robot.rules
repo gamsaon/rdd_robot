@@ -1,0 +1,28 @@
+# RDD robot USB serial device names
+#
+# Install:
+#   sudo cp 99-rdd-robot.rules /etc/udev/rules.d/
+#   sudo udevadm control --reload-rules
+#   sudo udevadm trigger
+#
+# Expected names:
+#   /dev/RS232_MSB_Comm
+#   /dev/RS232_MSB_Download
+#   /dev/RS485_MD
+#   /dev/RS485_None
+#   /dev/USB_IMU
+#   /dev/USB_Lidar
+
+# Industrial Arduino/MSB RS232 FTDI dual channel
+KERNELS=="3-2:1.0", SUBSYSTEMS=="usb", ATTRS{interface}=="Dual RS232-HS", MODE="0666", GROUP="dialout", SYMLINK+="RS232_MSB_Comm"
+KERNELS=="3-2:1.1", SUBSYSTEMS=="usb", ATTRS{interface}=="Dual RS232-HS", MODE="0666", GROUP="dialout", SYMLINK+="RS232_MSB_Download"
+
+# Motor RS485 FTDI dual channel
+KERNELS=="3-3:1.0", SUBSYSTEMS=="usb", ATTRS{interface}=="Dual RS232-HS", MODE="0666", GROUP="dialout", SYMLINK+="RS485_MD"
+KERNELS=="3-3:1.1", SUBSYSTEMS=="usb", ATTRS{interface}=="Dual RS232-HS", MODE="0666", GROUP="dialout", SYMLINK+="RS485_None"
+
+# MICROINFINITY XG6000 IMU
+KERNEL=="ttyUSB*", SUBSYSTEMS=="usb", ATTRS{idVendor}=="0403", ATTRS{idProduct}=="6015", ATTRS{serial}=="DP05B2UV", MODE="0777", SYMLINK+="USB_IMU", RUN+="/usr/bin/logger 'RDD IMU rule applied'"
+
+# YDLiDAR CP210x
+KERNEL=="ttyUSB*", SUBSYSTEMS=="usb", ATTRS{idVendor}=="10c4", ATTRS{idProduct}=="ea60", ATTRS{serial}=="0001", MODE="0777", SYMLINK+="USB_Lidar", SYMLINK+="ydlidar", RUN+="/usr/bin/logger 'RDD YDLiDAR rule applied'"

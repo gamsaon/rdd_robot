@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# ROS build outputs
+build/
+build_isolated/
+devel/
+devel_isolated/
+install/
+install_isolated/
+.catkin_tools/
+
+# Logs and runtime state
+log/
+.ros/
+*.log
+
+# Rosbags are usually large. Keep documentation, add bags manually when needed.
+*.bag
+*.bag.active
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*~
