@@ -12,6 +12,9 @@ Portable repository for the RDD autonomous delivery robot.
 
 ## Start Here On Another Laptop
 
+On Ubuntu 22.04, use the isolated [Noetic mock environment](docs/NOETIC_MOCK.md)
+to build and test `bot_mock` without robot hardware or a host Noetic installation.
+
 Read these in order:
 
 1. `docs/HANDOFF.md`

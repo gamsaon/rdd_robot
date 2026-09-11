@@ -2,6 +2,17 @@
 
 This file captures the working context from the robot PC session so another laptop can continue.
 
+## ksn development environment — 2026-09-12
+
+The repository was cloned to `/home/system/projects/robotics/rdd_robot` with its
+HTTPS GitHub origin preserved. A Noetic/Focal Docker environment now builds only
+`ros1_bot/bot_mock`; see `docs/NOETIC_MOCK.md` and `tools/noetic_mock.sh`.
+The image build completed on Docker 28.1.1 / x86_64. Script syntax checks passed.
+Runtime verification and the in-container catkin build are still pending.
+The runner mounts mock source read-only, uses the
+host UID/GID and container-local networking, and exposes no host devices.
+The actual robot stack and its launch behavior were not changed.
+
 ## Repository
 
 - GitHub remote: `git@github.com:gamsaon/rdd_robot.git`

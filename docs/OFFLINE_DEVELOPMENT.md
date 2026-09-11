@@ -2,6 +2,9 @@
 
 This repository includes enough runtime assets to develop without the physical robot.
 
+For Ubuntu 22.04, start with [NOETIC_MOCK.md](NOETIC_MOCK.md). It provides a
+container for the mock package with no host device access or external networking.
+
 ## Useful Assets
 
 - ROS1 source: `ros1_bot/`
