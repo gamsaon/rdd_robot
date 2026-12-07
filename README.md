@@ -1,15 +1,11 @@
-# RDD 실내 배송로봇
+# RDD · ROS Noetic 작업 환경
 
-<img src="https://raw.githubusercontent.com/gamsaon/gamsaon/main/media/rdd_robot.png" alt="완성한 실내 배송로봇" width="300"> <img src="https://raw.githubusercontent.com/gamsaon/gamsaon/main/media/rdd_unload.png" alt="상자를 바닥으로 내리는 시연" width="245">
+RDD에서 제가 맡은 소프트웨어는 RS-485 I/O였습니다. 센서 상태를 요청하고 모터에 명령을 보내는 패킷을 정한 뒤, Python으로 상하차 동작 순서를 만들었습니다. 센서·모터가 따로 응답하는 걸 확인하고 팀원의 자율주행 코드와 연결했습니다. 통합 중에는 센서와 차체의 좌표계(TF)를 같이 대조해 맞췄습니다.
 
-상자를 싣고 움직인 뒤 바닥에 내려놓는 로봇을 만들었습니다. 저는 차체와 컨베이어·볼스크루 리프트부터 설계했고, 모터와 배터리 선정, 가공 발주, 조립, 배선과 시험까지 맡았습니다. RS-485 I/O 패킷과 동작 순서를 Python으로 만들었고, 자율주행을 맡은 팀원과 TF를 맞춰 적재·출발·하차·복귀를 시연했습니다.
-
-<img src="https://raw.githubusercontent.com/gamsaon/gamsaon/main/media/rdd_lift_cad.png" alt="컨베이어와 연결하는 볼스크루 리프트 설계" width="520">
-
-이 저장소에는 당시 로봇 PC에서 쓴 ROS Noetic 환경과 장비 없이 써 볼 수 있는 모의 노드가 들어 있습니다. RDD를 처음 보는 분은 여기서 시작하면 됩니다.
+여기는 팀이 로봇 PC에서 쓴 ROS Noetic 작업 환경입니다. 장비 없이 메시지와 응답 흐름을 확인하려면 [bot_mock](ros1_bot/bot_mock)과 [NOETIC_MOCK.md](docs/NOETIC_MOCK.md)부터 보면 됩니다.
 
 - [RDD_ros1](https://github.com/gamsaon/RDD_ros1)에서 초기 ROS 1 패키지와 설치 기록을 볼 수 있습니다.
-- [RDD_ros2](https://github.com/gamsaon/RDD_ros2)에는 ROS 2로 만든 모델과 Gazebo 시뮬레이션이 들어 있습니다.
+- [RDD_ros2](https://github.com/gamsaon/RDD_ros2)에는 ROS 2 모델과 Gazebo 주행 설정이 있습니다.
 
 ## Contents
 
